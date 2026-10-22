@@ -1,0 +1,41 @@
+segmentation:
+  backend: yolo
+  model_path: yolov8n-seg.pt
+  device: cpu
+  confidence_threshold: 0.25
+  image_size: 640
+  # A custom hand/tray model can map model class names to project class names here.
+  class_aliases: {}
+
+rgbd:
+  source: synthetic
+  recorded_dataset: sample_data/rgbd/example_001
+  depth_min_m: 0.1
+  depth_max_m: 3.0
+  synthetic:
+    width: 640
+    height: 480
+    background_depth_m: 1.5
+    tray_depth_m: 0.9
+    hand_depth_m: 0.75
+  intrinsics:
+    fx: 600.0
+    fy: 600.0
+    cx: 320.0
+    cy: 240.0
+    width: 640
+    height: 480
+
+pointcloud:
+  sample_count: 1024
+  normalize: true
+  sampling_method: random
+
+encoder:
+  backend: geometric
+  pointnet2_feature_dim: 256
+  device: cpu
+
+debug:
+  enabled: false
+  output_dir: outputs/debug

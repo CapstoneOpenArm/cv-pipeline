@@ -1,0 +1,13 @@
+{
+  "description": "Phase 1 OpenArm tray/human instance segmentation annotation set",
+  "classes": [
+    "tray",
+    "human"
+  ],
+  "annotation_format": "CVAT for images; export Ultralytics YOLO segmentation 1.1",
+  "frame_count": 36,
+  "selection": {
+    "method": "timeline-spanning greedy visual diversity",
+    "min_frame_distance": 15
+  }
+}

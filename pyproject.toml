@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cv-pipeline"
+version = "0.1.0"
+description = "Modular RGB-D computer-vision pipeline for hand/tray handover experiments."
+readme = "README.md"
+requires-python = ">=3.10,<3.12"
+dependencies = [
+    "numpy>=1.24,<3",
+    "opencv-python>=4.8,<5",
+    "torch>=2.1",
+    "ultralytics>=8",
+    "open3d>=0.18",
+    "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
